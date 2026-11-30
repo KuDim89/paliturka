@@ -133,15 +133,13 @@ The `commit-msg` hook checks the message and the `pre-commit` hook checks the st
 - After committing, compare `git log -1 --format=%B` and `git log -1 --name-status --format=` with what was approved.
 - A line that only looks like a secret (a fake value in a test) passes the scan with a `secret-scan: allow` comment on it.
 
-Use the skills; they hold the full rules:
+The skills hold the full rules: `create-issue`, `do-issue`, `do-code-review`, `sync-branch`, `create-pr`, `ship-pr` and `release-pr`; their descriptions say when to use each.
 
-- Create a GitHub issue: `create-issue`
-- Work on an issue (plan, build, test): `do-issue`
-- Review uncommitted changes before a commit: `do-code-review`
-- Rebase a branch onto `development`: `sync-branch`
-- Open a PR into `development`: `create-pr`
-- Commit, sync, push and open a PR in one run: `ship-pr`
-- Prepare a release (`development` → `main`): `release-pr`
+### Shell
+
+- Bash tool, one command per call, as written: no `&&`, `;`, `|`, `|| echo` or `2>&1`, except the log below (they miss `allowed-tools`). Quote `'@{u}'`.
+- Values from git or GitHub go in single quotes, `'` as `'\''`; one `--label` per label; one with a newline or control character → stop and show it. Multi-line text goes through stdin in a quoted heredoc (`<<'EOF'`, another delimiter if it is a line of the text), never a temporary file of your own.
+- Long output: run `pnpm check`, `pnpm test:e2e*` and `git push` as `<command> > <scratchpad>/<name>.log 2>&1` and show only each step's pass or fail and a failure's log lines. A redirected push may ask for permission.
 
 ## Commands
 
@@ -163,4 +161,4 @@ python -m unittest discover -s scripts/release/tests  # release script tests (py
 
 Git hooks (husky, set up by `pnpm install`; CI skips them with `HUSKY=0`): `pre-commit` runs `scripts/git-hooks/check-staged-files.mjs` (blocks local environment and key files and lines that look like secrets), lint-staged (`lint-staged.config.ts`) and `pnpm typecheck`; `commit-msg` runs `scripts/git-hooks/commit-msg.mjs` (the Commits section; merges, reverts and `fixup!` pass); `pre-push` runs `pnpm check`. Never skip a hook with `--no-verify`; a failing hook stops the commit or push: fix the problem and run it again.
 
-`.claude/settings.json` turns off Claude Code's own commit and PR attribution, asks before every `git commit` (Bash and PowerShell) and denies `git add -A`, `git add .`, `git add -u`, `git commit -a`, `--no-verify` and `--amend`. Those rules match command text, so the PreToolUse hook `.claude/hooks/git-write-guard.mjs` parses every Bash and PowerShell command and blocks the same options however they are spelled (combined short flags, abbreviated long options, chained commands).
+`.claude/settings.json` denies `git add -A`, `.` and `-u`, `git commit -a`, `--no-verify` and `--amend`; the PreToolUse hook `.claude/hooks/git-write-guard.mjs` blocks them however they are spelled.
