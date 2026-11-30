@@ -32,7 +32,7 @@ Any of them may be missing. Never invent the missing ones.
 1. Run `git status --porcelain -uall` and keep the output to repeat at the end.
 2. Files to review: the given paths, or else every file in `git diff HEAD --name-status` plus the untracked files (`??`) from the status.
    - Skip and list as skipped: deleted files, binary files (images, fonts, archives, databases), lock files (`pnpm-lock.yaml`), generated files (`generated/`, `.next/`, `coverage/`, `playwright-report/`, `test-results/`).
-3. Read `CLAUDE.md`. Read each file in `.claude/rules/` whose `paths` frontmatter matches a reviewed file (no `paths` means it always applies). These are the rules you check.
+3. Read `CLAUDE.md`. Read each file in `.claude/rules/` whose `paths` frontmatter matches a reviewed file (no `paths` means it always applies). When a reviewed file is in `app/` or `src/`, also read `docs/product.md` (the product rules). These are the rules you check.
 4. For each reviewed file read the diff (`git diff HEAD -- <file>`) or the whole file when it is new, and as much surrounding code as you need to judge it.
 5. Review (below), then run `git status --porcelain -uall` again; it must equal step 1. If it differs, say so in the report.
 6. Draft the report, then check the draft point by point and correct it:

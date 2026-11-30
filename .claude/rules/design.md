@@ -10,7 +10,7 @@ paths:
 
 - The design is the private Design artifact https://claude.ai/artifact/8UECDkUdg6bzWs2ZWCyrot: page `Палітурка` (all screens), `Брейкпоінти` (every screen at each breakpoint), `Лого` (logo) and `Токени` (tokens). Read it with the Artifact tool when a detail is not written here.
 - The prototypes are a visual reference and the source of UI copy. They are not code to copy: their localStorage state, sample books, demo props and unwired buttons are not the spec.
-- Product rules in `CLAUDE.md` win over prototype behaviour. Screens and their behaviour are in `.claude/rules/design-screens.md`.
+- Product rules in `docs/product.md` win over prototype behaviour. Screens and their behaviour are in `.claude/rules/design-screens.md`.
 
 ## Tokens
 
@@ -68,7 +68,7 @@ paths:
 
 ### Annotations
 
-`hl-*` is the highlight background in the text, `dot-*` the color marker. They map to the standard annotation types in `CLAUDE.md`.
+`hl-*` is the highlight background in the text, `dot-*` the color marker. They map to the standard annotation types in `docs/product.md`.
 
 | Token        | Light     | Dark                     | Use                         |
 | ------------ | --------- | ------------------------ | --------------------------- |

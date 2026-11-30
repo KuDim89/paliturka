@@ -13,7 +13,7 @@ Next.js with TypeScript, SQLite through Prisma, Tailwind CSS and shadcn/ui, next
 ## Requirements
 
 - **Node.js 26.** The exact version is in `.nvmrc`; `nvm use` switches to it. `pnpm install` fails on a version outside `>=26 <27`.
-- **pnpm 12.** The exact version is in `packageManager` in `package.json`; install it with `npm install -g pnpm@12.18.0`. An older pnpm fails with `packages field missing or empty`.
+- **pnpm 12.** The exact version is in `packageManager` in `package.json`; install it with `npm install -g pnpm@12.18.0`. An older pnpm fails with `packages field missing or empty`, because it does not read a `pnpm-workspace.yaml` that holds only settings.
 - **Python 3**, only for the release script tests.
 
 ## Quick start
@@ -78,7 +78,7 @@ Unit tests (Vitest):
 ```bash
 pnpm test           # run once
 pnpm test:watch     # rerun on file changes
-pnpm test:coverage  # run once with a coverage report; fails below 80%
+pnpm test:coverage  # run once with a coverage report (table and coverage/index.html); fails below 80%
 pnpm test:ui        # Vitest UI in the browser
 pnpm test:changed   # run once, only the tests related to uncommitted changes
 ```
@@ -125,7 +125,7 @@ Put the computer's local IP (`pnpm dev` prints it as `Network`) into `DEV_ALLOWE
 
 - **pre-commit:** blocks staged local environment and key files (`.env`, `.env.*` except `.env.example`, `.env.sample` and `.env.template`, `*.pem`, `*.key`, `id_rsa*`) and added lines that look like secrets; then runs Prettier, ESLint with `--fix` and the related unit tests on the staged files, and `pnpm typecheck` for the whole project. The fixes are added to the commit.
 - **commit-msg:** checks the commit message format (see Commits) and blocks AI attribution such as `Co-Authored-By` trailers.
-- **pre-push:** runs `pnpm check`.
+- **pre-push:** runs `pnpm check`. The e2e tests are not in the hooks: they need browsers and a server, and CI runs them.
 
 A line that only looks like a secret, such as a fake value in a test, passes the scan with a `secret-scan: allow` comment on it.
 
@@ -148,8 +148,8 @@ The full rules are in the Commits section of [CLAUDE.md](CLAUDE.md#commits).
 
 ## Editor
 
-In VS Code, install the recommended extensions it offers when the project opens: Tailwind CSS IntelliSense, ESLint and Prettier. The shared settings format with Prettier on save and run ESLint with the project config.
+In VS Code, install the recommended extensions it offers when the project opens: Tailwind CSS IntelliSense, ESLint and Prettier. The shared settings (`.vscode/settings.json`) open `.css` files as Tailwind CSS (so `@theme` and `@apply` are not flagged), format with Prettier on save and run ESLint with the project config, so the editor reports the same problems as `pnpm lint` and `pnpm format:check`.
 
 ## More
 
-[CLAUDE.md](CLAUDE.md) holds the product rules, the conventions and the Git workflow.
+The product rules are in [docs/product.md](docs/product.md); [CLAUDE.md](CLAUDE.md) holds the conventions and the Git workflow.

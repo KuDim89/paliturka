@@ -6,7 +6,7 @@ paths:
 
 # Screens
 
-What each screen contains and how it behaves, from the design artifact (see `.claude/rules/design.md`). Quoted Ukrainian strings are the design's copy; every string also needs its `en` version in i18n. Where the prototype and `CLAUDE.md` disagree, `CLAUDE.md` wins.
+What each screen contains and how it behaves, from the design artifact (see `.claude/rules/design.md`). Quoted Ukrainian strings are the design's copy; every string also needs its `en` version in i18n. Where the prototype and `docs/product.md` disagree, `docs/product.md` wins.
 
 Each screen's «Breakpoints» item says what changes at 375 (base), `sm` 640, `md` 768, `lg` 1024, `xl` 1280 and `2xl` 1536 px, from the design page `Брейкпоінти`. A width that is not named changes nothing compared with the previous one. Heading sizes are in `design.md` (Headings); content widths and gutters in `design.md` (Sizes). No screen scrolls sideways at any width.
 
@@ -178,7 +178,7 @@ File `<title-slug>-notes.md`: `# Title`, `_Author_`, `## Анотації` group
 
 ### End of book
 
-When the reader reaches the end, the status becomes `read` and a card opens (from 640 px a dialog centered up to 460 px over the `scrim`, centered on the text when the side panel is open; on phone a bottom sheet with full-width buttons and the status row on its own line): a check icon in a `tint` circle, «Ви дочитали книжку», title, author, page count and annotation count, a status row with a toggle («Скасувати» returns to reading, «Позначити прочитаною» sets it again), buttons «До сторінки книги» and «Залишитися тут». It also opens on «Далі» at the last page. It closes on Esc and keeps focus inside while open. The threshold for "the end" comes from `CLAUDE.md`, not the prototype.
+When the reader reaches the end, the status becomes `read` and a card opens (from 640 px a dialog centered up to 460 px over the `scrim`, centered on the text when the side panel is open; on phone a bottom sheet with full-width buttons and the status row on its own line): a check icon in a `tint` circle, «Ви дочитали книжку», title, author, page count and annotation count, a status row with a toggle («Скасувати» returns to reading, «Позначити прочитаною» sets it again), buttons «До сторінки книги» and «Залишитися тут». It also opens on «Далі» at the last page. It closes on Esc and keeps focus inside while open. The threshold for "the end" comes from `docs/product.md`, not the prototype.
 
 ## Terms and privacy
 
