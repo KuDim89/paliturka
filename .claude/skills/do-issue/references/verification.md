@@ -2,7 +2,7 @@
 
 ## Checks
 
-- Run `pnpm check` with the Bash tool. It is the list of checks of the Definition of done (the `check` script in `package.json`, the same as the pre-push hook and CI) and stops at the first failure; this skill names no checks itself.
+- Run `pnpm check` with its output in a log (the Shell section of `CLAUDE.md`). It is the list of checks of the Definition of done (the `check` script in `package.json`, the same as the pre-push hook and CI) and stops at the first failure; this skill names no checks itself.
 - When the Definition of done in `CLAUDE.md` requires the e2e tests for this change (the plan's Tests section says so), also run `pnpm test:e2e`: in the background, with the server stopped afterwards, as `dev-server.md` says.
 - Change and fix nothing while checking: no `--fix`, `--write` or `-u`, no edits.
 - Report each script of `check` as `passed`, `failed` or `not run` (the ones after the first failure), the e2e tests the same way, and the output of a failed check only, not the whole log. `not run` is not passed: say why.
